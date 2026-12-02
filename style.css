@@ -243,3 +243,6 @@ body.ready .book { animation: land 1.3s var(--out) both; }
 .page[data-label="12쪽"] .scene { height: 48cqw; }
 .L-arch .scene { left: 14cqw; right: 14cqw; top: 35cqw; height: 62cqw; }
 .text > .torn-bg, .torn > .torn-bg { position: absolute; display: block; }
+/* 아래 버튼: 파란색 대신 따뜻한 갈색 */
+.ctl { background: #7a5a3f; color: #fbf3e4; }
+.ctl:not(.ghost):hover { background: #5e4330; }
