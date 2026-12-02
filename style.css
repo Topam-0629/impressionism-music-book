@@ -316,3 +316,5 @@ body.ready .book { animation: land 1.3s var(--out) both; }
 .toc .toc-title { font-size: 15cqw !important; margin-bottom: 3cqw; }
 .toc-list button { font-size: 5.9cqw; padding: 1.1cqw .3cqw; gap: 3.6cqw; }
 .toc-list button i { font-size: 6cqw; width: 8cqw; }
+/* 표지 제목 굵게 */
+.cover-label h1 { font-weight: 700; -webkit-text-stroke: .35cqw currentColor; paint-order: stroke fill; letter-spacing: -.035em; }
