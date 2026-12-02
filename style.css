@@ -252,3 +252,7 @@ body.ready .book { animation: land 1.3s var(--out) both; }
 .toc .toc-title { font-size: 11cqw !important; margin-bottom: 3.5cqw; }
 .toc-list button { font-size: 4.3cqw; padding: 1.25cqw .4cqw; gap: 3.4cqw; }
 .toc-list button i { font-size: 4.6cqw; width: 6cqw; }
+.toc .eyebrow { font-size: 4.2cqw; }
+.toc .toc-title { font-size: 13cqw !important; margin-bottom: 4cqw; }
+.toc-list button { font-size: 5.4cqw; padding: 1.5cqw .4cqw; gap: 4cqw; }
+.toc-list button i { font-size: 5.6cqw; width: 7cqw; }
