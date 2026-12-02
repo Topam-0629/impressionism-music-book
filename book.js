@@ -138,7 +138,7 @@
     const vh = innerHeight;
     single = vw / vh < 0.95;
     const ratio = 0.7; // 쪽 가로/세로
-    const maxH = vh * (single ? 0.74 : 0.8);
+    const maxH = vh * (single ? 0.7 : 0.74);
     const pw = single ? Math.min(vw * 0.86, maxH * ratio) : Math.min((vw * 0.9) / 2, maxH * ratio);
     document.documentElement.style.setProperty("--pw", `${Math.round(pw)}px`);
     document.documentElement.style.setProperty("--ph", `${Math.round(pw / ratio)}px`);
@@ -387,6 +387,26 @@
     }
   }
   musicBtn.addEventListener("click", toggleMusic);
+
+  // 기본 재생: 바로 재생을 시도하고, 브라우저가 막으면 첫 터치·클릭·키 입력 때 시작
+  let userStopped = false;
+  musicBtn.addEventListener("click", () => { if (music.paused) userStopped = true; });
+  function autoStart() {
+    if (!music.paused || userStopped) return Promise.resolve(true);
+    music.volume = 0;
+    return music.play().then(() => { setPlaying(true); fadeTo(0.7); return true; }).catch(() => false);
+  }
+  music.preload = "auto";
+  autoStart().then((ok) => {
+    if (ok) return;
+    const unlock = (e) => {
+      if (e.target.closest?.("#musicBtn, [data-play]")) return cleanup();
+      autoStart();
+      cleanup();
+    };
+    const cleanup = () => ["pointerdown", "keydown", "touchstart"].forEach((t) => removeEventListener(t, unlock, true));
+    ["pointerdown", "keydown", "touchstart"].forEach((t) => addEventListener(t, unlock, { capture: true }));
+  });
   listenBtns.forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleMusic(); }));
 
   addEventListener("resize", layout);

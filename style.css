@@ -38,7 +38,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: absolute; left: 50%; top: 50%;
   width: calc(var(--pw) * 2); height: var(--ph);
   margin-left: calc(var(--pw) * -1);
-  margin-top: calc(var(--ph) / -2 - 30px);
+  margin-top: calc(var(--ph) / -2 - 44px);
   transform-style: preserve-3d;
   transform: translateX(calc(var(--shift) * var(--pw))) rotateX(6deg);
   transition: transform .9s cubic-bezier(.65, .05, .36, 1);
