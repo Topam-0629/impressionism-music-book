@@ -2,7 +2,7 @@
 // index.html의 .page들을 순서대로 두 쪽씩 묶어 한 장(앞면·뒷면)으로 만들고,
 // 장을 책등(가운데)을 축으로 회전시켜 넘긴다. 끌기·클릭·키보드·스와이프 지원.
 (() => {
-  const STUDENT = "2학년 ○반 ○번 ○○○"; // ← 여기에 반·번호·이름을 적으세요.
+  const STUDENT = "2학년 4반 5번 박서빈"; // ← 여기에 반·번호·이름을 적으세요.
 
   const book = document.getElementById("book");
   const pages = [...book.querySelectorAll(".page")];
