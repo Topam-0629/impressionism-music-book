@@ -318,3 +318,54 @@ body.ready .book { animation: land 1.3s var(--out) both; }
 .toc-list button i { font-size: 6cqw; width: 8cqw; }
 /* 표지 제목 굵게 */
 .cover-label h1 { font-weight: 700; -webkit-text-stroke: .12cqw currentColor; paint-order: stroke fill; letter-spacing: -.035em; }
+
+/* ── 아래 조작부 새 디자인: 얇은 선, 세리프 쪽 표시, 진행 막대 ── */
+.hint { display: none; }
+.controls {
+  gap: 4px;
+  padding: 7px 10px;
+  background: rgba(250, 245, 235, .55);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px -12px rgba(60, 40, 20, .35), inset 0 0 0 1px rgba(255, 255, 255, .55), 0 0 0 1px rgba(110, 85, 60, .12);
+}
+.ctl {
+  width: 38px; height: 38px;
+  background: transparent; color: #4a3a2e;
+  border: 1px solid transparent;
+  transition: background .25s, color .25s, transform .3s var(--spring), border-color .25s;
+}
+.ctl svg { width: 18px; height: 18px; stroke-width: 1.5; }
+.ctl:hover { transform: none; background: rgba(110, 80, 55, .1); }
+.ctl:not(.ghost):hover { background: rgba(110, 80, 55, .1); }
+.ctl:active { transform: scale(.92); }
+.ctl:disabled { opacity: .22; }
+.sep { width: 1px; height: 20px; background: rgba(90, 70, 50, .2); margin: 0 4px; }
+.where { display: grid; justify-items: center; gap: 5px; min-width: 96px; padding: 0 6px; }
+.indicator { font: italic 500 16px/1 var(--latin); letter-spacing: .04em; color: #3d3026; min-width: 0; }
+.track { position: relative; width: 84px; height: 2px; border-radius: 2px; background: rgba(90, 70, 50, .16); overflow: hidden; }
+.track i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--prog, 0)); background: linear-gradient(to right, #b08646, #9a5b6f); transition: transform .9s cubic-bezier(.65, .05, .36, 1); }
+.music-btn { color: #9a5b6f; }
+.music-btn.playing { background: rgba(154, 91, 111, .12); color: #9a5b6f; }
+.music-btn .eq { height: 14px; gap: 2px; }
+.music-btn .eq i { width: 2px; }
+
+/* ── 처음 튜토리얼: 손가락이 모서리를 끌어 보여 줌 ── */
+.tut-hand {
+  position: fixed; z-index: 2000; pointer-events: none;
+  width: 54px; height: 54px;
+  margin: -10px 0 0 -14px;
+  opacity: 0;
+  filter: drop-shadow(0 6px 10px rgba(40, 25, 10, .35));
+  transition: opacity .35s;
+}
+.tut-hand.show { opacity: 1; }
+.tut-hand .ripple {
+  position: absolute; left: 10px; top: 6px; width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .9);
+  opacity: 0;
+}
+.tut-hand.press .ripple { animation: ripple .6s ease-out; }
+@keyframes ripple { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(1.8); } }
+.indicator { font: 600 13.5px/1 var(--body); letter-spacing: .02em; color: #3d3026; }

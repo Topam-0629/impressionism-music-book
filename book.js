@@ -205,6 +205,9 @@
       : labels.join(" · ");
     prevBtn.disabled = cur === 0 && (!single || view === "right");
     nextBtn.disabled = cur === N;
+    const steps = single ? N * 2 - 1 : N;
+    const pos = single ? Math.max(0, cur * 2 - (view === "left" ? 1 : 0)) : cur;
+    document.getElementById("prog")?.style.setProperty("--prog", Math.min(1, pos / steps).toFixed(3));
     // 보이지 않는 쪽의 버튼은 키보드 이동에서 제외
     pages.forEach((p) => {
       const on = vis.includes(p);
@@ -354,7 +357,65 @@
   book.addEventListener("pointerup", endDrag);
   book.addEventListener("pointercancel", endDrag);
 
-  function hideHint() { hint.classList.add("gone"); }
+  // ── 처음 튜토리얼: 손가락이 표지 모서리를 살짝 끌었다 놓는 애니메이션 ──
+  let tutorialOn = false;
+  let tutorialCancel = false;
+  const hand = document.createElement("div");
+  hand.className = "tut-hand";
+  hand.innerHTML = `<svg viewBox="0 0 64 64"><path d="M22 34V12a5 5 0 0 1 10 0v16l3-1a5 5 0 0 1 6 3l1-.3a5 5 0 0 1 6 3.3l.6-.1A5 5 0 0 1 54 37v9c0 9-7 16-16 16h-3c-5 0-9-2-12-6L12 43a5 5 0 0 1 7-7z" fill="#fffaf1" stroke="#4a3a2e" stroke-width="2.4" stroke-linejoin="round"/></svg><span class="ripple"></span>`;
+  document.body.append(hand);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  async function tutorial() {
+    if (reduceMotion || cur !== 0 || busy) return;
+    tutorialOn = true;
+    const rect = () => leaves[0].el.getBoundingClientRect();
+    for (let round = 0; round < 2 && !tutorialCancel; round++) {
+      const r0 = rect();
+      const sx = r0.right - r0.width * 0.12;
+      const sy = r0.bottom - r0.height * 0.1;
+      hand.style.left = `${sx}px`; hand.style.top = `${sy}px`;
+      hand.classList.add("show");
+      await wait(450);
+      if (tutorialCancel) break;
+      hand.classList.add("press");
+      await wait(250);
+      // 끌기: 손가락과 표지 모서리가 함께 왼쪽으로
+      const D = 1100;
+      const t0 = performance.now();
+      zOrder(0);
+      await new Promise((res) => {
+        const step = (now) => {
+          if (tutorialCancel) return res();
+          const x = Math.min(1, (now - t0) / D);
+          const e = Math.sin(x * Math.PI); // 갔다가 돌아오기
+          setLeaf(0, -42 * e);
+          hand.style.left = `${sx - r0.width * 0.42 * e}px`;
+          hand.style.top = `${sy - r0.height * 0.04 * e}px`;
+          if (x < 1) requestAnimationFrame(step); else res();
+        };
+        requestAnimationFrame(step);
+      });
+      hand.classList.remove("press");
+      if (!tutorialCancel) setLeaf(0, 0);
+      await wait(500);
+    }
+    hand.classList.remove("show");
+    tutorialOn = false;
+    if (!busy && cur === 0) render();
+  }
+
+  function hideHint() {
+    hint.classList.add("gone");
+    if (tutorialOn) {
+      tutorialCancel = true;
+      hand.classList.remove("show", "press");
+      setLeaf(0, cur > 0 ? -180 : 0);
+    }
+  }
+  // 입력이 오면 튜토리얼 즉시 중단
+  ["pointerdown", "keydown", "wheel"].forEach((t) => addEventListener(t, () => { if (tutorialOn) hideHint(); }, { capture: true }));
+  setTimeout(tutorial, 1500);
 
   // ── 음악: 드뷔시 「달빛」 ─────────────────────────
   const music = document.getElementById("music");

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" />
-  <link rel="stylesheet" href="style.css?v=19" />
+  <link rel="stylesheet" href="style.css?v=21" />
 </head>
 <body>
   <main class="stage">
@@ -277,16 +277,20 @@
 
   <audio id="music" src="audio/clair-de-lune.mp3" preload="none" loop></audio>
   <nav class="controls" aria-label="책 넘기기">
-    <button class="ctl ghost music-btn" id="musicBtn" aria-label="드뷔시 「달빛」 재생" aria-pressed="false">
+    <button class="ctl music-btn" id="musicBtn" aria-label="드뷔시 「달빛」 재생" aria-pressed="false">
       <svg class="i-play" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></svg>
-      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </button>
-    <button class="ctl" id="prev" aria-label="앞 쪽"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
-    <span class="indicator" id="indicator">표지</span>
-    <button class="ctl" id="next" aria-label="다음 쪽"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="ctl" id="prev" aria-label="앞 쪽"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" /></svg></button>
+    <div class="where">
+      <span class="indicator" id="indicator">표지</span>
+      <span class="track" aria-hidden="true"><i id="prog"></i></span>
+    </div>
+    <button class="ctl" id="next" aria-label="다음 쪽"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" /></svg></button>
   </nav>
   <p class="hint" id="hint">모서리를 끌거나 눌러서 넘겨 보세요</p>
 
-  <script src="book.js?v=19"></script>
+  <script src="book.js?v=21"></script>
 </body>
 </html>
