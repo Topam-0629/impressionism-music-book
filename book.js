@@ -163,6 +163,11 @@
     l.el.style.transform = `rotateY(${angle}deg) translateZ(${lift * 2}px)`;
     l.el.style.setProperty("--lift", lift.toFixed(3));
     l.el.style.setProperty("--t", t.toFixed(3));
+    // 뒷면 숨김(backface-visibility)은 움직이는 오브젝트가 있으면 브라우저가 무시해
+    // 뒤집힌 면이 비쳐 보인다. 각도로 직접 앞·뒷면을 켜고 끈다.
+    const showFront = angle > -90;
+    l.front.style.visibility = showFront ? "visible" : "hidden";
+    l.back.style.visibility = showFront ? "hidden" : "visible";
     const moving = angle !== 0 && angle !== -180;
     l.el.classList.toggle("moving", moving);
   }
