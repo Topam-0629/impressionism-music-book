@@ -264,3 +264,9 @@ body.ready .book { animation: land 1.3s var(--out) both; }
 .colophon dl { gap: 3.2cqw 5cqw; }
 .colophon dt { font-size: 4.8cqw; }
 .colophon dd { font-size: 4.5cqw; }
+.colophon .lead { font-size: 6cqw; }
+.colophon dt { font-size: 6cqw; }
+.colophon dd { font-size: 5.6cqw; }
+.colophon dl { gap: 4cqw 6cqw; }
+.colophon h2 { font-size: 15cqw !important; }
+.colophon .eyebrow { font-size: 5cqw; }
