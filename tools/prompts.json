@@ -1,0 +1,15 @@
+[
+  {"id": "cover", "ratio": "3:4", "prompt": "A grand piano by an open window at dawn, sheer curtains moving in the breeze, light dissolving into soft colour over a misty river outside, golden and lilac tones"},
+  {"id": "p01-sunrise", "ratio": "4:3", "prompt": "A harbour at sunrise in thin morning mist, an orange sun reflected as broken strokes on blue-grey water, small dark rowing boats, distant masts and smoke"},
+  {"id": "p02-paris", "ratio": "4:3", "prompt": "A Paris boulevard in the late 19th century at dusk, gas lamps glowing, a crowd and horse carriages, an exhibition pavilion in the distance, warm and violet light, wet cobblestones"},
+  {"id": "p03-gamelan", "ratio": "4:3", "prompt": "Javanese gamelan bronze gongs and metallophones glowing in warm lamplight inside an elegant 1889 exhibition hall, curious European visitors in silhouette"},
+  {"id": "p04-features", "ratio": "4:3", "prompt": "Floating colour harmonies: overlapping pools of light on a pond surface, ripples spreading in rings, blue, rose and gold reflections, abstract but calm"},
+  {"id": "p05-debussy-young", "ratio": "4:3", "prompt": "A young pianist seen from behind in a sunlit 19th-century Paris conservatory practice room, tall windows, sheet music on the stand, dust floating in rays of light, no visible face"},
+  {"id": "p06-faun", "ratio": "4:3", "prompt": "A drowsy summer afternoon in a hazy forest glade, reeds by a still stream, a lone wooden flute resting on the grass, shimmering heat and green-gold light"},
+  {"id": "p07-moonlight", "ratio": "4:3", "prompt": "Moonlight over a quiet lake at night, silver path of light on the water, dark trees, soft blue and pearl tones, deep calm"},
+  {"id": "p08-sea", "ratio": "4:3", "prompt": "The open sea from dawn to noon, large rolling waves, wind and spray, deep teal, white foam and flashes of sunlight, powerful and luminous"},
+  {"id": "p09-water", "ratio": "4:3", "prompt": "A garden fountain splashing in bright sunlight, water drops sparkling like small jewels, rainbow mist, a stone basin among flowers"},
+  {"id": "p10-painter", "ratio": "4:3", "prompt": "A painter's easel by a water-lily pond in a garden, an unfinished canvas, brushes and a palette of bright colours, a violin case resting on a chair nearby, afternoon light"},
+  {"id": "p11-legacy", "ratio": "4:3", "prompt": "A dim jazz club and a cinema screen blending into each other, warm stage lights, a saxophone and a piano glowing, soft hazy smoke of colour"},
+  {"id": "p12-listen", "ratio": "4:3", "prompt": "A reader sitting by a window on a rainy evening wearing headphones, an open book on the lap, rain drops on glass, lamplight reflections, cozy and peaceful, seen from behind"}
+]

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>빛과 소리의 인상 — 인상주의 음악 이야기</title>
+  <meta name="description" content="종이로 접고 찢어 만든 3D 음악책. 드뷔시와 라벨로 읽는 인상주의 음악." />
+  <meta property="og:title" content="빛과 소리의 인상 — 인상주의 음악 이야기" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="book" id="book">
+      <!-- 쪽 순서대로 적으면 book.js가 두 쪽씩 묶어 한 장(앞·뒤)으로 만든다. -->
+
+      <!-- 앞표지 -->
+      <section class="page cover" data-label="표지">
+        <div class="scene">
+          <img class="obj" data-anim="glow" src="images/cut/moon.webp" alt="" style="--x:62%;--y:6%;--w:28%;--z:1" />
+          <img class="obj" data-anim="drift" src="images/cut/cloud.webp" alt="" style="--x:-6%;--y:16%;--w:40%;--z:2" />
+          <img class="obj" data-anim="float" src="images/cut/notes.webp" alt="" style="--x:70%;--y:40%;--w:18%;--z:3" />
+          <img class="obj" data-anim="breathe" src="images/cut/piano.webp" alt="종이로 접은 그랜드 피아노" style="--x:12%;--y:46%;--w:76%;--z:4" />
+        </div>
+        <div class="cover-label torn">
+          <p class="kicker">Impressionism in Music</p>
+          <h1>빛과 소리의 <em>인상</em></h1>
+          <p class="sub">드뷔시와 라벨로 읽는 인상주의 음악</p>
+          <p class="author" data-student></p>
+        </div>
+      </section>
+
+      <!-- 면지 · 차례 -->
+      <section class="page paper toc" data-label="차례">
+        <img class="obj" data-anim="float" src="images/cut/notes.webp" alt="" style="--x:72%;--y:4%;--w:18%;--z:1" />
+        <p class="eyebrow">Contents</p>
+        <h2 class="toc-title">차례</h2>
+        <ol class="toc-list">
+          <li><button data-goto="1"><span>「인상, 해돋이」에서 시작된 이름</span><i>01</i></button></li>
+          <li><button data-goto="2"><span>19세기 말, 파리</span><i>02</i></button></li>
+          <li><button data-goto="3"><span>1889년, 낯선 종소리</span><i>03</i></button></li>
+          <li><button data-goto="4"><span>소리로 그린 빛</span><i>04</i></button></li>
+          <li><button data-goto="5"><span>클로드 드뷔시</span><i>05</i></button></li>
+          <li><button data-goto="6"><span>목신의 오후에의 전주곡</span><i>06</i></button></li>
+          <li><button data-goto="7"><span>달빛</span><i>07</i></button></li>
+          <li><button data-goto="8"><span>바다</span><i>08</i></button></li>
+          <li><button data-goto="9"><span>라벨과 「물의 유희」</span><i>09</i></button></li>
+          <li><button data-goto="10"><span>그림과 음악, 같은 눈으로</span><i>10</i></button></li>
+          <li><button data-goto="11"><span>인상주의가 남긴 것</span><i>11</i></button></li>
+          <li><button data-goto="12"><span>함께 들어 볼 곡</span><i>12</i></button></li>
+        </ol>
+      </section>
+
+      <section class="page" data-label="1쪽" style="--sky:#f4c9a8;--l1:#a9bcd6;--l2:#7f95bf">
+        <div class="scene">
+          <img class="obj" data-anim="glow" src="images/cut/sun.webp" alt="" style="--x:56%;--y:4%;--w:30%;--z:1" />
+          <img class="obj" data-anim="bob" src="images/cut/ship.webp" alt="" style="--x:4%;--y:20%;--w:34%;--z:2" />
+          <img class="obj" data-anim="bob2" src="images/cut/boat.webp" alt="노 젓는 사람이 탄 종이배" style="--x:40%;--y:52%;--w:46%;--z:5" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>01</b> Origin</p>
+          <h2>「인상, 해돋이」에서<br />시작된 이름</h2>
+          <p class="latin">Impression, soleil levant · 1872</p>
+          <p>1872년, 화가 모네는 르아브르 항구의 아침 풍경을 빠른 붓질로 그렸습니다. 1874년 전시회에서 한 비평가는 이 그림 제목을 비꼬아 화가들을 ‘인상주의자’라 불렀어요. 조롱으로 붙은 이름은 곧 하나의 예술 운동이 되었습니다. 사물의 윤곽보다 빛이 스치는 한순간의 느낌, 그것이 인상주의의 출발점이었어요.</p>
+        </article>
+        <span class="folio">1</span>
+      </section>
+
+      <section class="page" data-label="2쪽" style="--sky:#cdb8dc;--l1:#a99bbf;--l2:#857aa3">
+        <div class="scene">
+          <img class="obj" data-anim="still" src="images/cut/pavilion.webp" alt="" style="--x:30%;--y:6%;--w:50%;--z:1" />
+          <img class="obj" data-anim="trot" src="images/cut/carriage.webp" alt="종이로 만든 마차" style="--x:2%;--y:44%;--w:52%;--z:4" />
+          <img class="obj" data-anim="flicker" src="images/cut/lamp.webp" alt="" style="--x:74%;--y:8%;--w:20%;--z:5" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>02</b> Background</p>
+          <h2>19세기 말, 파리</h2>
+          <p class="latin">Paris, fin de siècle</p>
+          <p>19세기 말 파리는 철도와 가스등, 만국박람회로 북적이는 새로운 도시였습니다. 음악계에서는 독일 작곡가 바그너의 거대하고 극적인 낭만주의가 큰 힘을 떨치고 있었어요. 몇몇 프랑스 작곡가들은 무거운 감정 표현에서 벗어나, 더 섬세하고 프랑스다운 소리를 찾기 시작했습니다.</p>
+        </article>
+        <span class="folio">2</span>
+      </section>
+
+      <section class="page" data-label="3쪽" style="--sky:#ecc995;--l1:#c99a6e;--l2:#a7765a">
+        <div class="scene">
+          <img class="obj" data-anim="swing" src="images/cut/gong.webp" alt="가믈란 공" style="--x:48%;--y:2%;--w:46%;--z:2" />
+          <img class="obj" data-anim="ring" src="images/cut/metallophone.webp" alt="가믈란 금속 건반 악기" style="--x:2%;--y:42%;--w:58%;--z:4" />
+          <img class="obj" data-anim="float" src="images/cut/notes.webp" alt="" style="--x:10%;--y:6%;--w:16%;--z:3" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>03</b> Encounter</p>
+          <h2>1889년, 낯선 종소리</h2>
+          <p class="latin">Exposition Universelle · Gamelan</p>
+          <p>1889년 파리 만국박람회에서 스물여섯 살의 드뷔시는 인도네시아 자와섬의 가믈란 연주를 들었습니다. 청동 공과 건반 악기가 겹겹이 울리는 소리는 서양의 장조·단조와 전혀 달랐어요. 이 경험은 드뷔시가 5음 음계와 새로운 음색을 탐구하는 중요한 계기가 되었습니다.</p>
+        </article>
+        <span class="folio">3</span>
+      </section>
+
+      <section class="page" data-label="4쪽" style="--sky:#a9cdd0;--l1:#8fbcc2;--l2:#76a6b3">
+        <div class="scene">
+          <img class="obj" data-anim="spin" src="images/cut/lilypad.webp" alt="" style="--x:-4%;--y:30%;--w:40%;--z:1" />
+          <img class="obj" data-anim="spin2" src="images/cut/lilypad.webp" alt="" style="--x:58%;--y:8%;--w:34%;--z:1" />
+          <img class="obj" data-anim="bob" src="images/cut/lily.webp" alt="종이로 접은 수련" style="--x:30%;--y:40%;--w:36%;--z:3" />
+          <img class="obj" data-anim="bob2" src="images/cut/lily.webp" alt="" style="--x:66%;--y:4%;--w:20%;--z:3" />
+          <img class="obj" data-anim="float" src="images/cut/notes.webp" alt="" style="--x:74%;--y:50%;--w:16%;--z:4" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>04</b> Colour</p>
+          <h2>소리로 그린 빛</h2>
+          <p class="latin">Whole-tone · Pentatonic · Parallel chords</p>
+          <p>인상주의 음악은 뚜렷한 선율보다 분위기와 색채를 중요하게 여깁니다. 온음 음계와 5음 음계, 화음을 그대로 나란히 옮기는 병행 화음으로 조성을 흐릿하게 만들었어요. 그래서 음들이 물 위의 빛처럼 떠다니는 느낌을 줍니다. 악기의 음색과 피아노 페달의 울림도 물감처럼 쓰였어요.</p>
+        </article>
+        <span class="folio">4</span>
+      </section>
+
+      <section class="page" data-label="5쪽" style="--sky:#eadcc4;--l1:#cfb592;--l2:#b39877">
+        <div class="scene">
+          <img class="obj" data-anim="play" src="images/cut/pianist.webp" alt="피아노를 치는 젊은 피아니스트" style="--x:6%;--y:8%;--w:58%;--z:3" />
+          <img class="obj" data-anim="flutter" src="images/cut/score.webp" alt="" style="--x:60%;--y:36%;--w:34%;--z:4" />
+          <img class="obj" data-anim="float" src="images/cut/notes.webp" alt="" style="--x:66%;--y:4%;--w:18%;--z:2" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>05</b> Composer</p>
+          <h2>클로드 드뷔시</h2>
+          <p class="latin">Claude Debussy · 1862–1918</p>
+          <p>드뷔시는 1862년 프랑스 생제르맹앙레에서 태어나 열 살에 파리 음악원에 들어갔습니다. 규칙에서 벗어난 화성으로 선생님들을 당황하게 했지만, 1884년 로마 대상을 받으며 실력을 인정받았어요. 재미있게도 그는 ‘인상주의’라는 꼬리표를 좋아하지 않았다고 합니다.</p>
+        </article>
+        <span class="folio">5</span>
+      </section>
+
+      <section class="page" data-label="6쪽" style="--sky:#e9e4b8;--l1:#b5c793;--l2:#94b07c">
+        <div class="scene">
+          <img class="obj" data-anim="sway" src="images/cut/reeds.webp" alt="" style="--x:-4%;--y:6%;--w:34%;--z:1" />
+          <img class="obj" data-anim="breathe" src="images/cut/faun.webp" alt="팬파이프를 부는 목신" style="--x:30%;--y:4%;--w:48%;--z:3" />
+          <img class="obj" data-anim="sway2" src="images/cut/reeds.webp" alt="" style="--x:76%;--y:20%;--w:28%;--z:4" />
+          <img class="obj" data-anim="float" src="images/cut/flute.webp" alt="" style="--x:4%;--y:62%;--w:50%;--z:5" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>06</b> Masterwork</p>
+          <h2>목신의 오후에의 전주곡</h2>
+          <p class="latin">Prélude à l’après-midi d’un faune · 1894</p>
+          <p>시인 말라르메의 시 「목신의 오후」에서 영감을 받은 관현악곡입니다. 플루트 독주가 반음씩 미끄러지듯 내려가며 시작해, 나른한 여름 오후의 꿈같은 분위기를 그려요. 많은 음악가들이 이 플루트 선율을 근대 음악이 시작된 순간으로 꼽습니다.</p>
+        </article>
+        <span class="folio">6</span>
+      </section>
+
+      <section class="page night" data-label="7쪽" style="--sky:#3d4b7c;--l1:#33416e;--l2:#27345c">
+        <div class="scene">
+          <img class="obj" data-anim="glow" src="images/cut/moon.webp" alt="보름달" style="--x:58%;--y:2%;--w:30%;--z:1" />
+          <img class="obj" data-anim="still" src="images/cut/pines.webp" alt="" style="--x:-2%;--y:4%;--w:40%;--z:2" />
+          <img class="obj" data-anim="glide" src="images/cut/swan.webp" alt="달빛 아래 백조" style="--x:44%;--y:50%;--w:36%;--z:4" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>07</b> Masterwork</p>
+          <h2>달빛</h2>
+          <p class="latin">Clair de lune · Suite bergamasque</p>
+          <p>「베르가마스크 모음곡」의 세 번째 곡으로, 1905년에 출판되었습니다. 제목은 시인 베를렌의 시 「달빛」에서 가져왔어요. 아주 여린 소리와 부드럽게 흩어지는 화음이 고요한 밤 호수 위의 달빛을 떠올리게 합니다. 지금도 영화와 광고에서 자주 들을 수 있는 곡이에요.</p>
+        </article>
+        <span class="folio">7</span>
+      </section>
+
+      <section class="page" data-label="8쪽" style="--sky:#f2d4ba;--l1:#6fa6b0;--l2:#4f8796">
+        <div class="scene">
+          <img class="obj" data-anim="drift" src="images/cut/cloud.webp" alt="" style="--x:4%;--y:2%;--w:34%;--z:1" />
+          <img class="obj" data-anim="fly" src="images/cut/gull.webp" alt="" style="--x:62%;--y:4%;--w:26%;--z:2" />
+          <img class="obj" data-anim="surge" src="images/cut/wave.webp" alt="종이로 접은 거대한 파도" style="--x:8%;--y:18%;--w:84%;--z:4" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>08</b> Masterwork</p>
+          <h2>바다</h2>
+          <p class="latin">La Mer · 1905</p>
+          <p>세 개의 ‘교향적 스케치’로 이루어진 관현악곡입니다. ‘바다의 새벽부터 정오까지’, ‘파도의 유희’, ‘바람과 바다의 대화’라는 제목처럼 시시각각 변하는 바다를 소리로 그렸어요. 초판 악보 표지에는 호쿠사이의 판화 「가나가와 앞바다의 높은 파도」가 실렸습니다.</p>
+        </article>
+        <span class="folio">8</span>
+      </section>
+
+      <section class="page" data-label="9쪽" style="--sky:#cfe2e6;--l1:#bccf9f;--l2:#a2b886">
+        <div class="scene">
+          <img class="obj" data-anim="breathe" src="images/cut/fountain.webp" alt="물이 솟는 분수" style="--x:26%;--y:2%;--w:48%;--z:2" />
+          <img class="obj" data-anim="sway" src="images/cut/roses.webp" alt="" style="--x:-4%;--y:46%;--w:36%;--z:4" />
+          <img class="obj" data-anim="sway2" src="images/cut/roses.webp" alt="" style="--x:70%;--y:50%;--w:32%;--z:4" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>09</b> Composer</p>
+          <h2>라벨과 「물의 유희」</h2>
+          <p class="latin">Maurice Ravel · Jeux d’eau · 1901</p>
+          <p>모리스 라벨(1875–1937)은 드뷔시와 함께 프랑스 인상주의 음악을 대표하는 작곡가입니다. 1901년 피아노곡 「물의 유희」는 분수에서 튀어 오르는 물방울을 반짝이는 높은 음으로 표현했어요. 라벨은 형식이 정교하고 또렷한 음악을 썼고, 훗날 「볼레로」(1928)로도 유명해졌습니다.</p>
+        </article>
+        <span class="folio">9</span>
+      </section>
+
+      <section class="page" data-label="10쪽" style="--sky:#d9e7d2;--l1:#9fc0bd;--l2:#86abaa">
+        <div class="scene">
+          <img class="obj" data-anim="still" src="images/cut/bridge.webp" alt="" style="--x:0%;--y:10%;--w:56%;--z:1" />
+          <img class="obj" data-anim="breathe" src="images/cut/easel.webp" alt="수련 그림이 놓인 이젤" style="--x:50%;--y:0%;--w:40%;--z:3" />
+          <img class="obj" data-anim="spin2" src="images/cut/palette.webp" alt="" style="--x:16%;--y:52%;--w:34%;--z:4" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>10</b> Painting &amp; Music</p>
+          <h2>그림과 음악,<br />같은 눈으로</h2>
+          <p class="latin">Monet &amp; Debussy</p>
+          <p>모네가 같은 수련 연못을 시간과 날씨에 따라 수없이 다시 그렸듯, 드뷔시는 같은 화음도 음색과 울림을 바꿔 다르게 들리게 했습니다. 화가가 캔버스에 붓 자국을 남겼다면, 작곡가는 페달의 잔향을 남겼어요. 두 예술 모두 ‘무엇을’보다 ‘어떻게 느껴지는가’를 그렸습니다.</p>
+        </article>
+        <span class="folio">10</span>
+      </section>
+
+      <section class="page night" data-label="11쪽" style="--sky:#3f3152;--l1:#5b4466;--l2:#734f6c">
+        <div class="scene">
+          <img class="obj" data-anim="spin" src="images/cut/filmreel.webp" alt="" style="--x:58%;--y:2%;--w:34%;--z:1" />
+          <img class="obj" data-anim="play" src="images/cut/piano.webp" alt="" style="--x:-6%;--y:30%;--w:52%;--z:2" />
+          <img class="obj" data-anim="sway" src="images/cut/sax.webp" alt="종이로 접은 색소폰" style="--x:46%;--y:22%;--w:30%;--z:4" />
+          <img class="obj" data-anim="float" src="images/cut/notes.webp" alt="" style="--x:8%;--y:2%;--w:18%;--z:3" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>11</b> Legacy</p>
+          <h2>인상주의가 남긴 것</h2>
+          <p class="latin">Jazz · Film · Game music</p>
+          <p>인상주의 음악의 화성은 20세기 재즈 피아니스트들에게 큰 영향을 주었습니다. 빌 에반스 같은 연주자는 드뷔시와 라벨의 화음을 즐겨 연구했어요. 분위기를 소리로 칠하는 이 방식은 오늘날의 영화 음악과 게임 음악에도 고스란히 이어지고 있습니다.</p>
+        </article>
+        <span class="folio">11</span>
+      </section>
+
+      <section class="page" data-label="12쪽" style="--sky:#bcc6da;--l1:#d8c7b2;--l2:#c4ae95">
+        <div class="scene">
+          <img class="obj rain" data-anim="drift" src="images/cut/raincloud.webp" alt="" style="--x:8%;--y:0%;--w:44%;--z:1" />
+          <img class="obj" data-anim="float" src="images/cut/headphones.webp" alt="" style="--x:60%;--y:6%;--w:30%;--z:2" />
+          <img class="obj" data-anim="flutter" src="images/cut/openbook.webp" alt="펼쳐진 책" style="--x:8%;--y:48%;--w:50%;--z:4" />
+          <img class="obj steam" data-anim="breathe" src="images/cut/teacup.webp" alt="" style="--x:64%;--y:52%;--w:26%;--z:5" />
+        </div>
+        <article class="text torn">
+          <p class="eyebrow"><b>12</b> Listening</p>
+          <h2>함께 들어 볼 곡</h2>
+          <ul class="playlist">
+            <li><span>드뷔시</span>목신의 오후에의 전주곡</li>
+            <li><span>드뷔시</span>달빛</li>
+            <li><span>드뷔시</span>바다</li>
+            <li><span>드뷔시</span>아마빛 머리의 소녀</li>
+            <li><span>라벨</span>물의 유희</li>
+            <li><span>라벨</span>볼레로</li>
+          </ul>
+          <p>비 오는 저녁, 눈을 감고 천천히 들어 보세요. 소리가 그림처럼 번져 가는 그 순간이 바로 인상주의입니다.</p>
+        </article>
+        <span class="folio">12</span>
+      </section>
+
+      <!-- 뒤 면지 -->
+      <section class="page paper colophon" data-label="만든 이">
+        <img class="obj" data-anim="float" src="images/cut/lily.webp" alt="" style="--x:66%;--y:4%;--w:26%;--z:1" />
+        <p class="eyebrow">Colophon</p>
+        <h2>책을 만들며</h2>
+        <p class="lead">근현대 음악의 여러 흐름 가운데 ‘빛과 색’을 소리로 옮긴 인상주의를 골랐습니다. 그림을 보듯 음악을 듣는 법을, 종이를 접고 찢어 만든 장면에 담았어요.</p>
+        <dl>
+          <dt>만든 이</dt><dd data-student></dd>
+          <dt>그림</dt><dd>AI 이미지 생성으로 만든 종이 공예 오브젝트</dd>
+          <dt>수업</dt><dd>2학년 음악 · AI를 활용한 음악책 만들기</dd>
+        </dl>
+      </section>
+
+      <!-- 뒤표지 -->
+      <section class="page cover back-cover" data-label="뒤표지">
+        <div class="scene">
+          <img class="obj" data-anim="bob2" src="images/cut/boat.webp" alt="" style="--x:24%;--y:52%;--w:52%;--z:2" />
+        </div>
+        <div class="back-quote torn">
+          <p>빛은 사라져도<br />인상은 남는다.</p>
+          <span>Debussy · Ravel</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="controls" aria-label="책 넘기기">
+    <button class="ctl" id="prev" aria-label="앞 쪽"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <span class="indicator" id="indicator">표지</span>
+    <button class="ctl" id="next" aria-label="다음 쪽"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+  </nav>
+  <p class="hint" id="hint">모서리를 끌거나 눌러서 넘겨 보세요</p>
+
+  <script src="book.js"></script>
+</body>
+</html>
