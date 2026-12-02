@@ -287,3 +287,25 @@ body.ready .book { animation: land 1.3s var(--out) both; }
 .L-overlap .scene { height: 66cqw; }
 .L-arch .scene { top: 38cqw; height: 54cqw; }
 .page[data-label="12쪽"] .scene { height: 40cqw; }
+
+/* 음악 버튼 */
+.music-btn { position: relative; }
+.music-btn .eq { display: none; gap: 2px; align-items: flex-end; height: 16px; }
+.music-btn .eq i { width: 3px; background: currentColor; border-radius: 2px; animation: eq .9s ease-in-out infinite; }
+.music-btn .eq i:nth-child(2) { animation-delay: -.3s; }
+.music-btn .eq i:nth-child(3) { animation-delay: -.6s; }
+@keyframes eq { 0%,100% { height: 4px; } 50% { height: 16px; } }
+.music-btn.playing { background: #7a5a3f; color: #fbf3e4; }
+.music-btn.playing .i-play { display: none; }
+.music-btn.playing .eq { display: flex; }
+.listen {
+  margin-top: 2.4cqw;
+  padding: 1.6cqw 3.6cqw;
+  border-radius: 99px;
+  background: #7a5a3f; color: #fbf3e4;
+  font: 600 3.1cqw/1 var(--body);
+  box-shadow: 0 .6cqw 1.4cqw rgba(60,35,15,.25);
+  transition: transform .3s var(--spring), background .2s;
+}
+.listen:hover { transform: scale(1.05); background: #5e4330; }
+.listen.playing { background: var(--accent); }

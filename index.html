@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
 </head>
 <body>
   <main class="stage">
@@ -159,6 +159,7 @@
           <h2>달빛</h2>
           <p class="latin">Clair de lune · Suite bergamasque</p>
           <p>「베르가마스크 모음곡」의 세 번째 곡으로, 1905년에 출판되었습니다. 제목은 시인 베를렌의 시 「달빛」에서 가져왔어요. 아주 여린 소리와 부드럽게 흩어지는 화음이 고요한 밤 호수 위의 달빛을 떠올리게 합니다. 지금도 영화와 광고에서 자주 들을 수 있는 곡이에요.</p>
+          <button class="listen" data-play>♪ 「달빛」 들어 보기</button>
         </article>
         <span class="folio">7</span>
       </section>
@@ -256,6 +257,7 @@
         <dl>
           <dt>만든 이</dt><dd data-student></dd>
           <dt>그림</dt><dd>AI 이미지 생성으로 만든 종이 공예 오브젝트</dd>
+          <dt>음악</dt><dd>드뷔시 「달빛」 피아노 연주 (퍼블릭 도메인, Wikimedia Commons)</dd>
           <dt>수업</dt><dd>2학년 음악 · AI를 활용한 음악책 만들기</dd>
         </dl>
       </section>
@@ -273,13 +275,18 @@
     </div>
   </main>
 
+  <audio id="music" src="audio/clair-de-lune.mp3" preload="none" loop></audio>
   <nav class="controls" aria-label="책 넘기기">
+    <button class="ctl ghost music-btn" id="musicBtn" aria-label="드뷔시 「달빛」 재생" aria-pressed="false">
+      <svg class="i-play" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
     <button class="ctl" id="prev" aria-label="앞 쪽"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
     <span class="indicator" id="indicator">표지</span>
     <button class="ctl" id="next" aria-label="다음 쪽"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
   </nav>
   <p class="hint" id="hint">모서리를 끌거나 눌러서 넘겨 보세요</p>
 
-  <script src="book.js?v=14"></script>
+  <script src="book.js?v=15"></script>
 </body>
 </html>

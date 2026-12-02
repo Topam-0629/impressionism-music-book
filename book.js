@@ -356,6 +356,39 @@
 
   function hideHint() { hint.classList.add("gone"); }
 
+  // ── 음악: 드뷔시 「달빛」 ─────────────────────────
+  const music = document.getElementById("music");
+  const musicBtn = document.getElementById("musicBtn");
+  const listenBtns = [...document.querySelectorAll("[data-play]")];
+  let fadeTimer = null;
+  function fadeTo(target, done) {
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(() => {
+      const v = music.volume + (target > music.volume ? 0.05 : -0.05);
+      music.volume = Math.min(1, Math.max(0, v));
+      if (Math.abs(music.volume - target) < 0.06) { music.volume = target; clearInterval(fadeTimer); done?.(); }
+    }, 60);
+  }
+  function setPlaying(on) {
+    musicBtn.classList.toggle("playing", on);
+    musicBtn.setAttribute("aria-pressed", on);
+    listenBtns.forEach((b) => {
+      b.classList.toggle("playing", on);
+      b.textContent = on ? "❚❚ 잠시 멈추기" : "♪ 「달빛」 들어 보기";
+    });
+  }
+  function toggleMusic() {
+    if (music.paused) {
+      music.volume = 0;
+      music.play().then(() => { setPlaying(true); fadeTo(0.7); }).catch(() => setPlaying(false));
+    } else {
+      setPlaying(false);
+      fadeTo(0, () => music.pause());
+    }
+  }
+  musicBtn.addEventListener("click", toggleMusic);
+  listenBtns.forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleMusic(); }));
+
   addEventListener("resize", layout);
   layout();
   requestAnimationFrame(() => document.body.classList.add("ready"));
