@@ -369,3 +369,68 @@ body.ready .book { animation: land 1.3s var(--out) both; }
 .tut-hand.press .ripple { animation: ripple .6s ease-out; }
 @keyframes ripple { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(1.8); } }
 .indicator { font: 600 13.5px/1 var(--body); letter-spacing: .02em; color: #3d3026; }
+
+/* ── 조작부 v3: 책과 같은 종이 공예 스타일 ── */
+.controls {
+  gap: 12px; padding: 0;
+  background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: none; border-radius: 0;
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
+.sep { display: none; }
+.ctl {
+  width: 46px; height: 46px; border: 0;
+  border-radius: 50%;
+  background: #f6efe1 url(images/tex-cream.jpg) center / 300px;
+  color: #5a4232;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 -2px 0 rgba(120,90,60,.12) inset, 0 6px 14px -4px rgba(60,40,20,.4), 0 1px 2px rgba(60,40,20,.25);
+  transition: transform .35s var(--spring), box-shadow .25s, color .2s;
+}
+#prev { rotate: -4deg; }
+#next { rotate: 4deg; }
+.ctl svg { width: 20px; height: 20px; stroke-width: 2; }
+.ctl:hover, .ctl:not(.ghost):hover { background: #f6efe1 url(images/tex-cream.jpg) center / 300px; color: #9a5b6f; transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 18px -6px rgba(60,40,20,.45), 0 1px 2px rgba(60,40,20,.25); }
+.ctl:active { transform: translateY(1px) scale(.95); }
+.ctl:disabled { opacity: .35; }
+.where {
+  position: relative; isolation: isolate;
+  min-width: 128px; padding: 11px 22px 10px; gap: 7px;
+  rotate: -1deg;
+}
+.where::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #fbf6ea url(images/tex-cream.jpg) center / 300px;
+  clip-path: polygon(0 8%, 6% 0, 14% 6%, 23% 1%, 31% 7%, 40% 2%, 49% 6%, 58% 0, 67% 5%, 76% 1%, 85% 7%, 93% 2%, 100% 9%, 99% 50%, 100% 92%, 93% 100%, 84% 95%, 75% 100%, 66% 94%, 57% 99%, 48% 95%, 39% 100%, 30% 94%, 21% 99%, 12% 95%, 5% 100%, 0 91%, 1% 50%);
+  filter: drop-shadow(0 4px 6px rgba(60,40,20,.3));
+}
+.indicator { font: 700 15px/1 var(--title); letter-spacing: -.01em; color: #3a2c22; }
+.track { width: 90px; height: 3px; background: rgba(120,90,60,.18); }
+.track i { background: linear-gradient(to right, #c79a52, #9a5b6f); }
+.music-btn { color: #9a5b6f; }
+.music-btn.playing { background: #f6efe1 url(images/tex-cream.jpg) center / 300px; color: #9a5b6f; }
+.music-btn .eq { height: 16px; }
+.music-btn .eq i { width: 3px; }
+
+/* ── 튜토리얼 v2: 손가락 대신 모서리에서 빛나는 점 + 살짝 들리는 표지 ── */
+.tut-hand { display: none !important; }
+.tut-dot {
+  position: fixed; z-index: 2000; pointer-events: none;
+  width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 0 35%, rgba(255,240,210,.85) 36% 60%, rgba(255,230,190,0) 61%);
+  box-shadow: 0 0 14px 4px rgba(255, 228, 170, .75);
+  opacity: 0; transition: opacity .4s;
+}
+.tut-dot.show { opacity: 1; }
+.tut-dot::before, .tut-dot::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 245, 225, .9);
+  animation: halo 1.6s ease-out infinite;
+}
+.tut-dot::after { animation-delay: .8s; }
+@keyframes halo { from { transform: scale(.5); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+.tut-trail {
+  position: fixed; z-index: 1999; pointer-events: none; height: 2px; margin-top: -1px;
+  background: linear-gradient(to left, rgba(255,240,210,.9), rgba(255,240,210,0));
+  border-radius: 2px; opacity: 0; transition: opacity .3s;
+}
+.tut-trail.show { opacity: 1; }

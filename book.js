@@ -366,41 +366,48 @@
   document.body.append(hand);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  const dot = document.createElement("div");
+  dot.className = "tut-dot";
+  const trail = document.createElement("div");
+  trail.className = "tut-trail";
+  document.body.append(trail, dot);
+
   async function tutorial() {
     if (reduceMotion || cur !== 0 || busy) return;
     tutorialOn = true;
-    const rect = () => leaves[0].el.getBoundingClientRect();
     for (let round = 0; round < 2 && !tutorialCancel; round++) {
-      const r0 = rect();
-      const sx = r0.right - r0.width * 0.12;
-      const sy = r0.bottom - r0.height * 0.1;
-      hand.style.left = `${sx}px`; hand.style.top = `${sy}px`;
-      hand.classList.add("show");
-      await wait(450);
+      const r0 = leaves[0].el.getBoundingClientRect();
+      const sx = r0.right - r0.width * 0.06;
+      const sy = r0.bottom - r0.height * 0.06;
+      dot.style.left = `${sx}px`; dot.style.top = `${sy}px`;
+      dot.classList.add("show");
+      await wait(900);
       if (tutorialCancel) break;
-      hand.classList.add("press");
-      await wait(250);
-      // 끌기: 손가락과 표지 모서리가 함께 왼쪽으로
-      const D = 1100;
+      const D = 1500;
       const t0 = performance.now();
       zOrder(0);
+      trail.classList.add("show");
       await new Promise((res) => {
         const step = (now) => {
           if (tutorialCancel) return res();
           const x = Math.min(1, (now - t0) / D);
-          const e = Math.sin(x * Math.PI); // 갔다가 돌아오기
-          setLeaf(0, -42 * e);
-          hand.style.left = `${sx - r0.width * 0.42 * e}px`;
-          hand.style.top = `${sy - r0.height * 0.04 * e}px`;
+          const e = Math.sin(x * Math.PI);
+          const ease = e * e * (3 - 2 * e);
+          setLeaf(0, -34 * ease);
+          const dx = r0.width * 0.34 * ease;
+          dot.style.left = `${sx - dx}px`;
+          dot.style.top = `${sy - r0.height * 0.03 * ease}px`;
+          trail.style.left = `${sx - dx}px`; trail.style.top = dot.style.top; trail.style.width = `${dx}px`;
           if (x < 1) requestAnimationFrame(step); else res();
         };
         requestAnimationFrame(step);
       });
-      hand.classList.remove("press");
+      trail.classList.remove("show");
       if (!tutorialCancel) setLeaf(0, 0);
-      await wait(500);
+      await wait(400);
     }
-    hand.classList.remove("show");
+    dot.classList.remove("show");
+    trail.classList.remove("show");
     tutorialOn = false;
     if (!busy && cur === 0) render();
   }
@@ -409,7 +416,7 @@
     hint.classList.add("gone");
     if (tutorialOn) {
       tutorialCancel = true;
-      hand.classList.remove("show", "press");
+      hand.classList.remove("show", "press"); dot.classList.remove("show"); trail.classList.remove("show");
       setLeaf(0, cur > 0 ? -180 : 0);
     }
   }
