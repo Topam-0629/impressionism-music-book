@@ -57,6 +57,35 @@
     }
   });
 
+  // 쪽 장식: 머리글, 큰 장 번호, 종이 조각, 등장 순서
+  const BITS = ["#f2d29b", "#e7b7c3", "#b9cde6", "#fff6e6", "#cbb4e0"];
+  pages.forEach((p, idx) => {
+    p.querySelectorAll(".obj").forEach((o, i) => o.style.setProperty("--i", i));
+    p.querySelectorAll(".toc-list li").forEach((li, i) => li.style.setProperty("--i", i));
+    const num = p.querySelector(".eyebrow b")?.textContent;
+    if (num) {
+      const rh = document.createElement("span");
+      rh.className = "runhead";
+      rh.textContent = idx % 2 === 0 ? (p.querySelector(".eyebrow")?.textContent.replace(num, "").trim() || "") : "Light & Sound";
+      p.append(rh);
+      const big = document.createElement("span");
+      big.className = "bignum";
+      big.textContent = num;
+      p.prepend(big);
+    }
+    const scene = p.querySelector(".scene");
+    if (scene) {
+      const bits = document.createElement("div");
+      bits.className = "bits";
+      for (let k = 0; k < 7; k++) {
+        const b = document.createElement("i");
+        b.style.cssText = `left:${(rnd() * 90 + 5).toFixed(1)}%;--s:${(1.4 + rnd() * 1.6).toFixed(2)}cqw;--bc:${BITS[k % BITS.length]};--dur:${(7 + rnd() * 6).toFixed(1)}s;--dl:${(-rnd() * 12).toFixed(1)}s;--dx:${(r(18)).toFixed(1)}cqw`;
+        bits.append(b);
+      }
+      scene.append(bits);
+    }
+  });
+
   // 마우스를 따라 오브젝트가 깊이에 따라 살짝 움직임 (입체감)
   addEventListener("pointermove", (e) => {
     const x = (e.clientX / innerWidth - 0.5) * 2;
@@ -174,6 +203,7 @@
     // 보이지 않는 쪽의 버튼은 키보드 이동에서 제외
     pages.forEach((p) => {
       const on = vis.includes(p);
+      p.classList.toggle("on", on);
       p.setAttribute("aria-hidden", on ? "false" : "true");
       p.querySelectorAll("button").forEach((b) => (b.tabIndex = on ? 0 : -1));
     });
@@ -205,6 +235,7 @@
     book.style.setProperty("--shift", shift());
     book.classList.toggle("closed-front", false);
     book.classList.toggle("closed-back", cur === N);
+    updateUi();
     await animateLeaf(i, fromAngle, -180, duration * (1 - Math.abs(fromAngle) / 180 * 0.6));
     busy = false;
     render();
@@ -218,6 +249,7 @@
     book.style.setProperty("--shift", shift());
     book.classList.toggle("closed-back", false);
     book.classList.toggle("closed-front", cur === 0);
+    updateUi();
     await animateLeaf(i, fromAngle, 0, duration * (1 - (180 - Math.abs(fromAngle)) / 180 * 0.6));
     busy = false;
     render();
