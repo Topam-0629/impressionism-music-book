@@ -309,3 +309,10 @@ body.ready .book { animation: land 1.3s var(--out) both; }
 }
 .listen:hover { transform: scale(1.05); background: #5e4330; }
 .listen.playing { background: var(--accent); }
+/* 차례 최대로 크게 */
+.toc { padding: 6cqw 8cqw; }
+.toc .obj { width: 14%; left: 78%; top: 3%; }
+.toc .eyebrow { font-size: 4.4cqw; margin-bottom: 1.4cqw; }
+.toc .toc-title { font-size: 15cqw !important; margin-bottom: 3cqw; }
+.toc-list button { font-size: 5.9cqw; padding: 1.1cqw .3cqw; gap: 3.6cqw; }
+.toc-list button i { font-size: 6cqw; width: 8cqw; }
